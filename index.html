@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>National Arbor Service — Commercial Arborist Services, Southern California</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest:   #1E3D0F;
+      --deep:     #2D5A1A;
+      --sage:     #4A7A2E;
+      --leaf:     #6BAA3A;
+      --mist:     #C8DDB8;
+      --bark:     #4A2C0A;
+      --oak:      #7A5230;
+      --sand:     #C8A070;
+      --cream:    #F7F4EF;
+      --white:    #FFFFFF;
+      --ink:      #1A1A1A;
+      --muted:    #5A5A5A;
+      --border:   #DDD8D0;
+
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans:  'Inter', system-ui, sans-serif;
+
+      --radius: 4px;
+      --section: 100px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ─────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(30, 61, 15, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-logo-text strong {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--white);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo-text span {
+      font-size: 10px;
+      color: var(--mist);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--leaf);
+      color: var(--white) !important;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--sage) !important; }
+
+    /* ── HERO ─────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--forest);
+    }
+
+    /* SVG forest background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.18;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(30,61,15,0.92) 0%,
+        rgba(45,90,26,0.75) 60%,
+        rgba(74,122,46,0.4) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      padding-top: 72px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(107,170,58,0.2);
+      border: 1px solid rgba(107,170,58,0.4);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mist);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--leaf);
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 78px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.08;
+      max-width: 760px;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--mist);
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: rgba(255,255,255,0.7);
+      max-width: 520px;
+      margin-bottom: 44px;
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--leaf);
+      color: var(--white);
+      padding: 16px 32px;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-primary:hover {
+      background: var(--sage);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      color: rgba(255,255,255,0.85);
+      padding: 16px 28px;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.6);
+      color: var(--white);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.4);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ── TRUST STRIP ─────────────────────────── */
+    .trust-strip {
+      background: var(--bark);
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--white);
+    }
+
+    .trust-icon {
+      width: 32px;
+      height: 32px;
+      color: var(--sand);
+      flex-shrink: 0;
+    }
+
+    .trust-item-text strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      font-family: var(--serif);
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .trust-item-text span {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .trust-divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ── SECTION SHARED ──────────────────────── */
+    section {
+      padding: var(--section) 40px;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 14px;
+    }
+
+    .section-label.light { color: var(--mist); }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .section-title.light { color: var(--white); }
+
+    .section-body {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .section-body.light { color: rgba(255,255,255,0.65); }
+
+    /* ── ABOUT ───────────────────────────────── */
+    .about {
+      background: var(--cream);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-image {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--deep);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    /* SVG tree silhouette for about image */
+    .about-image svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 120px;
+      height: 120px;
+      background: var(--bark);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+
+    .about-badge strong {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--sand);
+    }
+
+    .about-badge span {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.3;
+    }
+
+    .about-content .section-title { margin-bottom: 24px; }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 44px;
+    }
+
+    .stat-box {
+      border-left: 3px solid var(--leaf);
+      padding-left: 16px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--deep);
+      line-height: 1;
+    }
+
+    .stat-box span {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ── SERVICES ────────────────────────────── */
+    .services {
+      background: var(--white);
+    }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 40px 36px;
+      transition: background 0.2s;
+    }
+
+    .service-card:hover {
+      background: var(--cream);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      color: var(--sage);
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── WHY US ──────────────────────────────── */
+    .why {
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,122,46,0.3), transparent 70%);
+      pointer-events: none;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .why-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-top: 44px;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .why-check {
+      width: 28px;
+      height: 28px;
+      background: rgba(107,170,58,0.2);
+      border: 1px solid rgba(107,170,58,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .why-check svg {
+      width: 14px;
+      height: 14px;
+      color: var(--leaf);
+    }
+
+    .why-item-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .why-item-text p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+
+    .why-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .why-card:first-child {
+      grid-column: span 2;
+    }
+
+    .why-card strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--leaf);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .why-card span {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── INDUSTRIES ──────────────────────────── */
+    .industries {
+      background: var(--cream);
+    }
+
+    .industries-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 60px;
+    }
+
+    .industries-header .section-body {
+      margin: 0 auto;
+      max-width: 480px;
+    }
+
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .industry-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .industry-card:hover {
+      border-color: var(--sage);
+      box-shadow: 0 4px 20px rgba(45,90,26,0.1);
+    }
+
+    .industry-icon {
+      width: 44px;
+      height: 44px;
+      color: var(--oak);
+      margin: 0 auto 16px;
+    }
+
+    .industry-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .industry-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── TESTIMONIALS ────────────────────────── */
+    .testimonials {
+      background: var(--white);
+    }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 36px 32px;
+    }
+
+    .stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 20px;
+    }
+
+    .star {
+      width: 16px;
+      height: 16px;
+      color: var(--sand);
+    }
+
+    .testimonial-card blockquote {
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--mist);
+      flex-shrink: 0;
+    }
+
+    .author-info strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .author-info span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── SERVICE AREA ────────────────────────── */
+    .service-area {
+      background: var(--bark);
+      text-align: center;
+      padding: 80px 40px;
+    }
+
+    .service-area .section-label { color: var(--sand); }
+
+    .service-area .section-title { color: var(--white); max-width: 600px; margin: 0 auto 20px; }
+
+    .service-area .section-body {
+      color: rgba(255,255,255,0.6);
+      margin: 0 auto 44px;
+    }
+
+    .area-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .area-tag {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.75);
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* ── CTA ─────────────────────────────────── */
+    .cta {
+      background: var(--deep);
+      text-align: center;
+      padding: 100px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(107,170,58,0.12), transparent 70%);
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .cta h2 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 44px;
+      line-height: 1.65;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--forest);
+      padding: 16px 32px;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-white:hover { background: var(--mist); }
+
+    .cta-phone {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      font-weight: 500;
+    }
+
+    .cta-phone a {
+      color: var(--mist);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ── FOOTER ──────────────────────────────── */
+    footer {
+      background: var(--forest);
+      padding: 60px 40px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+      margin-top: 16px;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mist);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul li a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-certs {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cert-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px;
+      padding: 4px 12px;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 1024px) {
+      .about-grid, .why-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual { display: none; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .industries-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section { padding: 60px 20px; }
+      .trust-strip { gap: 28px; padding: 24px 20px; }
+      .trust-divider { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .industries-grid { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .why-visual { display: none; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-line { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 36 36" fill="none">
+      <circle cx="18" cy="18" r="18" fill="rgba(107,170,58,0.15)"/>
+      <path d="M18 6 C18 6 10 12 10 20 C10 25 13 28 18 29 C23 28 26 25 26 20 C26 12 18 6 18 6Z" fill="#6BAA3A" opacity="0.6"/>
+      <path d="M18 10 C18 10 12 15 12 21 C12 25 14.5 27.5 18 28 C21.5 27.5 24 25 24 21 C24 15 18 10 18 10Z" fill="#4A7A2E"/>
+      <rect x="17" y="26" width="2" height="6" rx="1" fill="#7A5230"/>
+    </svg>
+    <div class="nav-logo-text">
+      <strong>National Arbor Service</strong>
+      <span>Est. 1954 · Southern California</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Procedural forest background -->
+  <svg class="hero-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1440" height="900" fill="#1E3D0F"/>
+    <!-- Tree shapes -->
+    <path d="M100 900 L100 500 L60 600 L100 400 L70 480 L100 300 L130 480 L160 400 L130 600 L170 500 L100 900Z" fill="#4A7A2E" opacity="0.5"/>
+    <path d="M300 900 L300 550 L265 640 L300 450 L275 520 L300 350 L325 520 L350 450 L325 640 L360 550 L300 900Z" fill="#2D5A1A" opacity="0.6"/>
+    <path d="M550 900 L550 520 L510 620 L550 400 L520 490 L550 280 L580 490 L610 400 L580 620 L620 520 L550 900Z" fill="#4A7A2E" opacity="0.4"/>
+    <path d="M800 900 L800 480 L755 590 L800 360 L770 460 L800 220 L830 460 L860 360 L830 590 L875 480 L800 900Z" fill="#2D5A1A" opacity="0.55"/>
+    <path d="M1100 900 L1100 530 L1060 630 L1100 420 L1070 510 L1100 300 L1130 510 L1160 420 L1130 630 L1170 530 L1100 900Z" fill="#4A7A2E" opacity="0.45"/>
+    <path d="M1350 900 L1350 560 L1315 650 L1350 460 L1325 535 L1350 360 L1375 535 L1400 460 L1375 650 L1410 560 L1350 900Z" fill="#2D5A1A" opacity="0.5"/>
+    <!-- Ground -->
+    <path d="M0 800 Q360 760 720 790 Q1080 820 1440 800 L1440 900 L0 900Z" fill="#1A3008" opacity="0.8"/>
+  </svg>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Serving Southern California Since 1954</div>
+    <h1>California's Most Trusted <em>Commercial</em> Arborists</h1>
+    <p class="hero-sub">70 years of expert tree care for commercial properties across Southern California — from routine maintenance to complex removals, done safely and on schedule.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Request a Commercial Quote</a>
+      <a href="#services" class="btn-ghost">View Our Services</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 32 32" fill="none">
+      <path d="M16 4L20 12H28L22 18L24 26L16 22L8 26L10 18L4 12H12L16 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+    <div class="trust-item-text">
+      <strong>70 Years</strong>
+      <span>In Business</span>
+    </div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 32 32" fill="none">
+      <path d="M16 3L29 8V16C29 22.6 23.3 28.5 16 30C8.7 28.5 3 22.6 3 16V8L16 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M10 16L14 20L22 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="trust-item-text">
+      <strong>ISA Certified</strong>
+      <span>Arborists on Staff</span>
+    </div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 32 32" fill="none">
+      <rect x="4" y="6" width="24" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M4 12H28" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M10 19H16M10 23H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div class="trust-item-text">
+      <strong>Fully Licensed</strong>
+      <span>& Insured</span>
+    </div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M16 10V16L20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div class="trust-item-text">
+      <strong>24/7</strong>
+      <span>Emergency Response</span>
+    </div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 32 32" fill="none">
+      <path d="M16 4C10.5 4 6 8.5 6 14C6 20 16 30 16 30C16 30 26 20 26 14C26 8.5 21.5 4 16 4Z" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="16" cy="14" r="3" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+    <div class="trust-item-text">
+      <strong>SoCal Based</strong>
+      <span>All Major Markets</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-image">
+          <svg viewBox="0 0 400 500" fill="none" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="500" fill="#2D5A1A"/>
+            <!-- Sky gradient -->
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1E3D0F"/>
+                <stop offset="100%" stop-color="#2D5A1A"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="500" fill="url(#skyGrad)"/>
+            <!-- Large center oak -->
+            <path d="M200 500 L200 200 L160 270 L200 160 L165 220 L200 80 L235 220 L270 160 L235 270 L280 200 L200 500Z" fill="#4A7A2E"/>
+            <ellipse cx="200" cy="130" rx="80" ry="70" fill="#4A7A2E"/>
+            <ellipse cx="160" cy="160" rx="55" ry="50" fill="#3D6A25"/>
+            <ellipse cx="245" cy="150" rx="60" ry="55" fill="#3D6A25"/>
+            <ellipse cx="200" cy="100" rx="65" ry="55" fill="#5A8A35"/>
+            <!-- Smaller background trees -->
+            <path d="M60 500 L60 330 L40 370 L60 280 L80 370 L100 330 L60 500Z" fill="#2D5A1A" opacity="0.8"/>
+            <path d="M340 500 L340 340 L315 385 L340 290 L365 385 L390 340 L340 500Z" fill="#2D5A1A" opacity="0.8"/>
+            <!-- Ground -->
+            <rect x="0" y="470" width="400" height="30" fill="#1A3008"/>
+            <!-- Light rays -->
+            <path d="M200 0 L150 120 M200 0 L200 130 M200 0 L250 120" stroke="rgba(200,221,184,0.08)" stroke-width="40"/>
+          </svg>
+        </div>
+        <div class="about-badge">
+          <strong>70+</strong>
+          <span>Years of<br/>Service</span>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">Seven Decades Caring for California's Trees</h2>
+        <p class="section-body">
+          Since 1954, National Arbor Service has been the arborist of choice for Southern California's leading commercial property owners, municipalities, and HOAs. We've grown through droughts, fires, and freezes — and we're still the team you call when the stakes are high.
+        </p>
+        <p class="section-body" style="margin-top:16px;">
+          Our ISA-certified arborists combine deep regional knowledge with modern equipment and evidence-based tree science. Every job is managed by an expert — not a crew lead reading from a checklist.
+        </p>
+        <div class="about-stats">
+          <div class="stat-box">
+            <strong>10,000+</strong>
+            <span>Commercial clients served</span>
+          </div>
+          <div class="stat-box">
+            <strong>1954</strong>
+            <span>Year we were founded</span>
+          </div>
+          <div class="stat-box">
+            <strong>ISA</strong>
+            <span>Certified arborists on every job</span>
+          </div>
+          <div class="stat-box">
+            <strong>24/7</strong>
+            <span>Emergency storm response</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="services-header">
+      <div>
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Complete Commercial<br/>Tree Care</h2>
+      </div>
+      <p class="section-body">Every service performed to ANSI A300 standards by ISA-certified arborists — fully insured, properly equipped, on your schedule.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none">
+          <path d="M24 6 C24 6 10 16 10 28 C10 36 16 42 24 43 C32 42 38 36 38 28 C38 16 24 6 24 6Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M24 16 L24 43" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/>
+          <path d="M16 24 L24 20 L32 28" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <h3>Tree Pruning & Trimming</h3>
+        <p>Crown reduction, canopy lifting, deadwood removal, and structural pruning. Improve aesthetics, safety, and long-term tree health.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none">
+          <path d="M16 42 L16 20 L8 28 L16 8 L24 28 L32 8 L40 28 L32 20 L32 42" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M10 42 L38 42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Tree Removal</h3>
+        <p>Safe, efficient removal of dead, diseased, or hazardous trees. Full crane and rigging capability for tight urban commercial sites.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="20" r="12" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M24 32 L24 42" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M18 38 L30 38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M20 17 C20 17 22 15 24 17 C26 19 28 17 28 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Tree Health & Consulting</h3>
+        <p>Diagnostic assessments, soil analysis, pest and disease treatment, and long-range tree management plans for your property portfolio.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none">
+          <path d="M8 36 L20 24 L28 32 L40 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M36 12 L40 12 L40 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Storm Damage & Emergency</h3>
+        <p>24/7 emergency response for storm-fallen trees, broken limbs, and hazardous situations. Rapid dispatch across all SoCal markets.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none">
+          <rect x="8" y="28" width="32" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 28 L16 20 C16 16 20 12 24 12 C28 12 32 16 32 20 L32 28" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="24" cy="35" r="3" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <h3>Stump Grinding & Removal</h3>
+        <p>Complete stump removal to below grade using commercial-grade equipment. Site left clean, ready for replanting or hardscape.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none">
+          <path d="M12 36 C12 36 8 28 10 20 C12 12 20 8 24 8 C28 8 36 12 38 20 C40 28 36 36 36 36" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M18 42 L30 42 M15 38 L33 38 M12 34 L36 34" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Tree Planting & Establishment</h3>
+        <p>Species selection, proper planting, and establishment programs. We help you choose the right tree for Southern California's climate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div>
+        <div class="section-label light">Why National Arbor</div>
+        <h2 class="section-title light">What 70 Years Buys You</h2>
+        <p class="section-body light">Commercial property managers choose us because we show up on time, do it right, and handle the liability — so you don't have to think about it.</p>
+
+        <ul class="why-list">
+          <li class="why-item">
+            <div class="why-check">
+              <svg viewBox="0 0 14 14" fill="none"><path d="M2 7L6 11L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="why-item-text">
+              <strong>ISA Certified on Every Job</strong>
+              <p>Not just a crew — a certified arborist leads every project from assessment to cleanup.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-check">
+              <svg viewBox="0 0 14 14" fill="none"><path d="M2 7L6 11L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="why-item-text">
+              <strong>Commercial-Scale Equipment</strong>
+              <p>Full fleet of cranes, chippers, and aerial lifts. We handle trees others won't touch.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-check">
+              <svg viewBox="0 0 14 14" fill="none"><path d="M2 7L6 11L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="why-item-text">
+              <strong>Permit & Compliance Handling</strong>
+              <p>We know every city's tree ordinance in SoCal and manage all permit paperwork for you.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-check">
+              <svg viewBox="0 0 14 14" fill="none"><path d="M2 7L6 11L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="why-item-text">
+              <strong>Comprehensive Insurance</strong>
+              <p>Multi-million dollar general liability and workers' comp. Zero liability exposure for you.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="why-visual">
+        <div class="why-card">
+          <strong>70</strong>
+          <span>Years Serving Southern California</span>
+        </div>
+        <div class="why-card">
+          <strong>A+</strong>
+          <span>BBB Rating</span>
+        </div>
+        <div class="why-card">
+          <strong>ISA</strong>
+          <span>Certified Arborists</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="industries" id="industries">
+  <div class="section-inner">
+    <div class="industries-header">
+      <div class="section-label">Who We Serve</div>
+      <h2 class="section-title">Built for Commercial Properties</h2>
+      <p class="section-body">We work exclusively with commercial clients — which means we understand your timelines, liability concerns, and the need to keep operations running.</p>
+    </div>
+
+    <div class="industries-grid">
+      <div class="industry-card">
+        <svg class="industry-icon" viewBox="0 0 44 44" fill="none">
+          <rect x="6" y="18" width="32" height="22" rx="1" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M2 20 L22 6 L42 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="16" y="28" width="12" height="12" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <h3>HOAs & Residential Communities</h3>
+        <p>Recurring maintenance contracts for master-planned communities and large HOA portfolios.</p>
+      </div>
+
+      <div class="industry-card">
+        <svg class="industry-icon" viewBox="0 0 44 44" fill="none">
+          <rect x="6" y="12" width="32" height="28" rx="1" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 12 L14 6 L30 6 L30 12" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 24 L14 32 L20 32 L20 24 L14 24Z M24 24 L30 24 L30 32 L24 32" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M6 18 L38 18" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <h3>Office & Corporate Campuses</h3>
+        <p>Keeping commercial properties pristine for tenants, visitors, and stakeholders year-round.</p>
+      </div>
+
+      <div class="industry-card">
+        <svg class="industry-icon" viewBox="0 0 44 44" fill="none">
+          <path d="M8 38 L8 14 L22 6 L36 14 L36 38" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M14 38 L14 26 L22 22 L30 26 L30 38" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M4 38 L40 38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Municipalities & Public Works</h3>
+        <p>City contracts, street tree programs, and public park maintenance across Southern California.</p>
+      </div>
+
+      <div class="industry-card">
+        <svg class="industry-icon" viewBox="0 0 44 44" fill="none">
+          <rect x="6" y="6" width="14" height="32" rx="1" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="24" y="14" width="14" height="24" rx="1" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M4 38 L40 38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M10 14 L16 14 M10 20 L16 20 M28 22 L34 22 M28 28 L34 28" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+        <h3>Retail & Shopping Centers</h3>
+        <p>Parking lot trees, entry landscaping, and liability-driven risk assessments for retail sites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-inner">
+    <div class="testimonials-header">
+      <div class="section-label">Client Feedback</div>
+      <h2 class="section-title">Trusted by SoCal's Best Properties</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+        </div>
+        <blockquote>"We've used National Arbor for our 14-property portfolio for over a decade. They know every tree on every property and treat them like their own. Zero liability incidents in 10 years."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">RK</div>
+          <div class="author-info">
+            <strong>Robert K.</strong>
+            <span>VP of Facilities, Pacific Coast Properties</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+        </div>
+        <blockquote>"After a major storm hit our shopping center, National Arbor was on-site within hours. Three large trees down across our parking lot — cleared completely before we opened the next morning."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">SC</div>
+          <div class="author-info">
+            <strong>Sandra C.</strong>
+            <span>General Manager, Westside Retail Group</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+          <svg class="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.9 4H14l-3.3 2.8 1.2 4.3L8 9.6l-3.9 2.5 1.2-4.3L2 5h4.1L8 1z"/></svg>
+        </div>
+        <blockquote>"As the city's tree program manager, compliance and documentation are everything. National Arbor handles permits, reports, and ANSI compliance without me having to chase them. They just handle it."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">DM</div>
+          <div class="author-info">
+            <strong>David M.</strong>
+            <span>City of Riverside, Urban Forestry Division</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<div class="service-area">
+  <div class="section-label">Where We Work</div>
+  <h2 class="section-title">Serving All of Southern California</h2>
+  <p class="section-body">From Los Angeles to San Diego, and everywhere in between. If your commercial property is in SoCal, we're your team.</p>
+  <div class="area-tags">
+    <span class="area-tag">Los Angeles</span>
+    <span class="area-tag">Orange County</span>
+    <span class="area-tag">San Diego</span>
+    <span class="area-tag">Riverside</span>
+    <span class="area-tag">San Bernardino</span>
+    <span class="area-tag">Ventura County</span>
+    <span class="area-tag">Long Beach</span>
+    <span class="area-tag">Pasadena</span>
+    <span class="area-tag">Irvine</span>
+    <span class="area-tag">Santa Ana</span>
+    <span class="area-tag">Anaheim</span>
+    <span class="area-tag">Temecula</span>
+    <span class="area-tag">Palm Springs</span>
+    <span class="area-tag">Santa Barbara</span>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="cta-inner">
+    <h2>Ready to Protect Your Property's Trees?</h2>
+    <p>Get a free commercial assessment from an ISA-certified arborist. We'll walk your property, identify risks, and give you a clear plan — no pressure, no upsell.</p>
+    <div class="cta-actions">
+      <a href="mailto:info@nationalarbor.com" class="btn-white">Request a Free Assessment</a>
+      <span class="cta-phone">Or call us: <a href="tel:+18005551234">(800) 555-1234</a></span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <svg class="nav-logo-icon" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="18" fill="rgba(107,170,58,0.15)"/>
+            <path d="M18 6 C18 6 10 12 10 20 C10 25 13 28 18 29 C23 28 26 25 26 20 C26 12 18 6 18 6Z" fill="#6BAA3A" opacity="0.6"/>
+            <path d="M18 10 C18 10 12 15 12 21 C12 25 14.5 27.5 18 28 C21.5 27.5 24 25 24 21 C24 15 18 10 18 10Z" fill="#4A7A2E"/>
+            <rect x="17" y="26" width="2" height="6" rx="1" fill="#7A5230"/>
+          </svg>
+          <div class="nav-logo-text">
+            <strong>National Arbor Service</strong>
+            <span>Est. 1954 · Southern California</span>
+          </div>
+        </div>
+        <p>California's most trusted commercial arborist service for over 70 years. ISA Certified. Fully insured. Always on time.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Tree Pruning & Trimming</a></li>
+          <li><a href="#">Tree Removal</a></li>
+          <li><a href="#">Emergency Response</a></li>
+          <li><a href="#">Health Consulting</a></li>
+          <li><a href="#">Stump Grinding</a></li>
+          <li><a href="#">Tree Planting</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <ul>
+          <li><a href="#">HOAs & Communities</a></li>
+          <li><a href="#">Office Campuses</a></li>
+          <li><a href="#">Municipalities</a></li>
+          <li><a href="#">Retail Centers</a></li>
+          <li><a href="#">Schools & Universities</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Certifications</a></li>
+          <li><a href="#">Service Areas</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 National Arbor Service. All rights reserved. CA Contractors License #XXXXXXX</p>
+      <div class="footer-certs">
+        <span class="cert-tag">ISA Member</span>
+        <span class="cert-tag">TCIA Member</span>
+        <span class="cert-tag">BBB Accredited</span>
+        <span class="cert-tag">ANSI A300</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
